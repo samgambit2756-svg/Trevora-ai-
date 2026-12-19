@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-navy-950: #060a14;
+  --color-navy-900: #0c1322;
+  --color-navy-850: #10192d;
+  --color-navy-800: #16213b;
+  --color-navy-700: #1f2e4d;
+  --color-trevora-blue: #3b82f6;
+  --color-trevora-violet: #8b5cf6;
+}
+
+@layer base {
+  html {
+    background-color: #060a14;
+    color: #e6ecf5;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* Optical compensation for light text on deep navy surfaces */
+  body {
+    letter-spacing: 0.005em;
+  }
+
+  /* Clean scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #060a14;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1f2e4d;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2f436e;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.trevora-gradient-text {
+  background: linear-gradient(120deg, #93c5fd 0%, #60a5fa 45%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.trevora-btn-primary {
+  background: linear-gradient(135deg, #2563eb 0%, #6d28d9 100%);
+  transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.trevora-btn-primary:hover {
+  opacity: 0.94;
+}
+.trevora-btn-primary:active {
+  transform: translateY(1px);
+}

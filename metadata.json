@@ -1,0 +1,6 @@
+{
+  "name": "TREVORA AI",
+  "description": "Independent artificial intelligence research platform featuring TREVORA Chat, model research directory, development roadmap, safety framework, and Android Termux deployment guides.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
